@@ -1,0 +1,38 @@
+services:
+  pbs:
+    image: ${PBS_IMAGE:-fastiuk/proxmox-backup-server:4.2.9-1}
+    container_name: pbs
+    hostname: pbs
+    restart: "no"
+    init: true
+    stop_grace_period: 2m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETUID
+      - SETGID
+      - NET_BIND_SERVICE
+      - KILL
+    ports:
+      - "${PBS_BIND_ADDRESS:-127.0.0.1}:${PBS_PORT:-8007}:8007"
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+      PBS_ADMIN_PASSWORD_FILE: /run/secrets/pbs_admin_password
+    secrets:
+      - pbs_admin_password
+    tmpfs:
+      - /run
+    volumes:
+      - ${PBS_CONFIG_DIR:-./etc}:/etc/proxmox-backup
+      - ${PBS_STATE_DIR:-./lib}:/var/lib/proxmox-backup
+      - ${PBS_LOG_DIR:-./logs}:/var/log/proxmox-backup
+      - ${PBS_DATASTORE_PATH:?Set PBS_DATASTORE_PATH to the existing mounted datastore}:/backups
+
+secrets:
+  pbs_admin_password:
+    file: ${PBS_ADMIN_PASSWORD_FILE:?Set PBS_ADMIN_PASSWORD_FILE to a protected local file}
