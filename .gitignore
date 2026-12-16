@@ -1,0 +1,39 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+secrets/
+pbs_admin_password.txt
+*.pw
+*.secret
+
+# PBS configuration, state, logs, and datastores
+etc/
+lib/
+logs/
+datastore/
+backups/
+**/.chunks/
+**/.chunks
+*.log
+
+# TLS/private-key material and local databases
+*.key
+*.pem
+*.crt
+*.db
+*.sqlite
+*.sqlite3
+
+# PBS backup archive/chunk formats
+*.blob
+*.fidx
+*.didx
+*.pxar
+*.vma
+*.vma.zst
+*.tar
+*.tar.zst
+*.tar.gz
+*.dump
+*.zst
