@@ -6,11 +6,11 @@ The image tag is pinned to `4.2.9-1`, matching the running deployment from which
 
 ## What is included
 
-- `compose.yaml` — PBS service, restricted capabilities, local secret mount, persistent state mounts, and datastore bind mount.
-- `.env.example` — host-specific values that must be reviewed before startup.
-- `.gitignore` and `.dockerignore` — exclude credentials, PBS state, datastore content, and backup artifacts.
-- `systemd/pbs-compose.service.example` — optional user-service template that refuses to start unless the expected filesystem and existing datastore chunk directory are present.
-- `LICENSE` — applies only to original files in this repository that the copyright holder is entitled to license.
+- `compose.yaml` â PBS service, restricted capabilities, local secret mount, persistent state mounts, and datastore bind mount.
+- `.env.example` â host-specific values that must be reviewed before startup.
+- `.gitignore` and `.dockerignore` â exclude credentials, PBS state, datastore content, and backup artifacts.
+- `systemd/pbs-compose.service.example` â optional user-service template that refuses to start unless the expected filesystem and existing datastore chunk directory are present.
+- `LICENSE` â applies only to original files in this repository that the copyright holder is entitled to license.
 
 No backup archives, datastore chunks, PBS state/configuration, passwords, certificates, or host-specific paths are included.
 
@@ -81,6 +81,6 @@ State and datastore paths are bind mounts. Removing the container does not remov
 
 ## Backup data and licensing
 
-Backup archives and PBS datastore chunks are private user data and must never be committed or uploaded. This repository's MIT License covers only original repository material that its copyright holder has the right to license. PBS, the third-party container image, its packages, and any backup data are governed separately by their respective terms and licenses.
+Backup archives and PBS datastore chunks are private user data and must never be committed or uploaded. The PolyForm Noncommercial License 1.0.0 in this repository covers only original repository material that its copyright holder has the right to license. PBS, the third-party container image, its packages, and any backup data are governed separately by their respective terms and licenses.
 
 The image source is [fastiuk/proxmox-backup-server-docker](https://github.com/fastiuk/proxmox-backup-server-docker). Consult that upstream project for its current README, Compose guidance, release information, and support status.
